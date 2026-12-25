@@ -1,0 +1,5 @@
+# Keep shell scripts with Unix line endings and Windows scripts with Windows ones,
+# so mvnw works in Docker/Linux and mvnw.cmd works on Windows.
+mvnw text eol=lf
+*.sh text eol=lf
+*.cmd text eol=crlf
