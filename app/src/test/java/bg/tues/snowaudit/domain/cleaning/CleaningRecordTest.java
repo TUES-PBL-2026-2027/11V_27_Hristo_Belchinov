@@ -1,5 +1,7 @@
 package bg.tues.snowaudit.domain.cleaning;
 
+import bg.tues.snowaudit.domain.organization.Contractor;
+import bg.tues.snowaudit.domain.organization.District;
 import bg.tues.snowaudit.domain.tracking.Crew;
 import bg.tues.snowaudit.domain.tracking.CrewType;
 import org.junit.jupiter.api.Test;
@@ -18,9 +20,11 @@ class CleaningRecordTest {
     private static final Finding NO_GPS = new Finding("NO_GPS_COVERAGE", "1 GPS point near the object, need 3");
 
     private static CleaningRecord newRecord() {
+        Contractor contractor = new Contractor("Фирма А (демо)");
+        District district = new District("Младост", contractor);
         return new CleaningRecord(
-                new CleaningObject("Младост – спирка 1", ObjectType.BUS_STOP),
-                new Crew("Снегорин А-1", CrewType.SNOWPLOW),
+                new CleaningObject("Младост – спирка 1", ObjectType.BUS_STOP, district),
+                new Crew("Снегорин А-1", CrewType.SNOWPLOW, contractor),
                 Instant.parse("2026-12-24T08:00:00Z"));
     }
 
