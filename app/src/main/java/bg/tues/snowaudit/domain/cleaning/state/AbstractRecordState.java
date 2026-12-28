@@ -34,6 +34,11 @@ public abstract class AbstractRecordState implements RecordState {
     }
 
     @Override
+    public boolean isFlagged() {
+        return false;
+    }
+
+    @Override
     public boolean isFinal() {
         return false;
     }

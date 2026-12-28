@@ -20,6 +20,9 @@ public interface RecordState {
     /** Whether the object counts as cleaned in the reliability score. */
     boolean countsAsCleaned();
 
+    /** Whether the record counts against the crew's honesty in the reliability score. */
+    boolean isFlagged();
+
     /** A final record is closed: no more verification or decisions. */
     boolean isFinal();
 }

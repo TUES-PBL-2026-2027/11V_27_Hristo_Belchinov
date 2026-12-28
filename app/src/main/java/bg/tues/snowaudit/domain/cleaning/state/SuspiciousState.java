@@ -27,4 +27,9 @@ public final class SuspiciousState extends AbstractRecordState {
     public RecordStatus dismiss() {
         return RecordStatus.DISMISSED;
     }
+
+    @Override
+    public boolean isFlagged() {
+        return true;
+    }
 }

@@ -62,6 +62,7 @@ class CleaningRecordTest {
         assertEquals(RecordStatus.SUSPICIOUS, record.getStatus());
         assertEquals(List.of(TOO_FAST), record.getFindings());
         assertFalse(record.countsAsCleaned());
+        assertTrue(record.isFlagged());
     }
 
     @Test
@@ -101,6 +102,7 @@ class CleaningRecordTest {
 
         assertEquals(RecordStatus.VIOLATION_CONFIRMED, record.getStatus());
         assertFalse(record.countsAsCleaned());
+        assertTrue(record.isFlagged());
         assertTrue(record.isFinal());
     }
 
@@ -112,6 +114,7 @@ class CleaningRecordTest {
 
         assertEquals(RecordStatus.DISMISSED, record.getStatus());
         assertTrue(record.countsAsCleaned());
+        assertFalse(record.isFlagged());
         assertTrue(record.isFinal());
     }
 

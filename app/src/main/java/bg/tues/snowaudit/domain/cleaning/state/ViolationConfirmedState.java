@@ -14,4 +14,9 @@ public final class ViolationConfirmedState extends AbstractRecordState {
     public boolean isFinal() {
         return true;
     }
+
+    @Override
+    public boolean isFlagged() {
+        return true;
+    }
 }

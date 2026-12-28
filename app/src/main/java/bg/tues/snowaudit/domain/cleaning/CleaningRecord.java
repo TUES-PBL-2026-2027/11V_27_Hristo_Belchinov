@@ -88,6 +88,10 @@ public class CleaningRecord {
         return status.state().countsAsCleaned();
     }
 
+    public boolean isFlagged() {
+        return status.state().isFlagged();
+    }
+
     public boolean isFinal() {
         return status.state().isFinal();
     }

@@ -1,5 +1,6 @@
 package bg.tues.snowaudit.infrastructure.config;
 
+import bg.tues.snowaudit.domain.scoring.ScoreCalculator;
 import bg.tues.snowaudit.domain.verification.NoGpsCoverageRule;
 import bg.tues.snowaudit.domain.verification.ReportsAfterCleaningRule;
 import bg.tues.snowaudit.domain.verification.SuspicionRule;
@@ -19,6 +20,11 @@ class DomainConfig {
     @Bean
     Clock clock() {
         return Clock.systemUTC();
+    }
+
+    @Bean
+    ScoreCalculator scoreCalculator() {
+        return new ScoreCalculator();
     }
 
     @Bean
