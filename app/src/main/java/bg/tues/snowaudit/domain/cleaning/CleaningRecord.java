@@ -2,10 +2,24 @@ package bg.tues.snowaudit.domain.cleaning;
 
 import bg.tues.snowaudit.domain.tracking.Crew;
 
+import jakarta.persistence.CollectionTable;
+import jakarta.persistence.ElementCollection;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
+
 import java.time.Instant;
-import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Objects;
+import java.util.Set;
 
 /**
  * A crew's claim that it cleaned an object at a given moment.
@@ -14,14 +28,30 @@ import java.util.Objects;
  * and each of them asks the current {@link bg.tues.snowaudit.domain.cleaning.state.RecordState}
  * whether the change is allowed.
  */
+@Entity
+@Table(name = "cleaning_record")
 public class CleaningRecord {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "object_id")
     private CleaningObject object;
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "crew_id")
     private Crew crew;
     private Instant declaredAt;
+    @Enumerated(EnumType.STRING)
     private RecordStatus status;
-    private List<Finding> findings = new ArrayList<>();
+    // A set, so Hibernate inserts only new findings instead of rewriting all of them.
+    @ElementCollection(fetch = FetchType.EAGER)
+    @CollectionTable(name = "finding", joinColumns = @JoinColumn(name = "record_id"))
+    private Set<Finding> findings = new LinkedHashSet<>();
+
+    protected CleaningRecord() {
+        // for JPA
+    }
 
     public CleaningRecord(CleaningObject object, Crew crew, Instant declaredAt) {
         this.object = Objects.requireNonNull(object, "object");

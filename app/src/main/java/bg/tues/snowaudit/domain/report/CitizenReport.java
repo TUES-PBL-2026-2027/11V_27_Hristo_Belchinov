@@ -2,21 +2,45 @@ package bg.tues.snowaudit.domain.report;
 
 import bg.tues.snowaudit.domain.cleaning.CleaningObject;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
+
 import java.time.Instant;
 import java.util.Objects;
 
 /** A citizen says there is a problem with an object, for example that it is not cleaned. */
+@Entity
+@Table(name = "citizen_report")
 public class CitizenReport {
 
     static final int MAX_TEXT_LENGTH = 500;
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "object_id")
     private CleaningObject object;
     private Long reporterId;
+    @Enumerated(EnumType.STRING)
+    @Column(name = "report_type")
     private ReportType type;
     private String description;
     private String photoUrl;
     private Instant createdAt;
+
+    protected CitizenReport() {
+        // for JPA
+    }
 
     /**
      * @param description optional free text, may be null
