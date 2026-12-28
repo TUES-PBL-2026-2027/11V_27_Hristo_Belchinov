@@ -1,6 +1,7 @@
 package bg.tues.snowaudit.domain.tracking;
 
 import bg.tues.snowaudit.domain.organization.Contractor;
+import bg.tues.snowaudit.domain.organization.District;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -43,6 +44,13 @@ public class Crew {
         this.name = name;
         this.type = Objects.requireNonNull(type, "type");
         this.contractor = Objects.requireNonNull(contractor, "contractor");
+    }
+
+    /** A crew may only clean in districts served by its own contractor. */
+    public boolean isResponsibleFor(District district) {
+        Contractor responsible = district.getContractor();
+        return contractor == responsible
+                || (contractor.getId() != null && contractor.getId().equals(responsible.getId()));
     }
 
     public Long getId() {
