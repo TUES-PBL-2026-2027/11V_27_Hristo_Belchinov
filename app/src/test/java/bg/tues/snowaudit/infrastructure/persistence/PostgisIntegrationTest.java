@@ -18,7 +18,7 @@ import org.testcontainers.utility.DockerImageName;
  */
 @SpringBootTest
 @Transactional
-abstract class PostgisIntegrationTest {
+public abstract class PostgisIntegrationTest {
 
     private static final DockerImageName POSTGIS_IMAGE =
             DockerImageName.parse("postgis/postgis:17-3.5").asCompatibleSubstituteFor("postgres");
